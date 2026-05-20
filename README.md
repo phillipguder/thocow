@@ -1,29 +1,29 @@
 # Thocow
 
-Thocow Ã© um tradutor bovino em formato de chat. Digite uma mensagem e receba a versÃ£o em lingua do gado.
+Thocow is a bovine translator in chat format. Type a message and receive the cow-language version.
 
-## Demo local
+## Local demo
 
-Este projeto Ã© estÃ¡tico e nÃ£o precisa de build.
+This project is static and does not need a build step.
 
-Abra o arquivo `index.html` no navegador ou sirva a pasta com qualquer servidor estÃ¡tico.
+Open `index.html` in your browser or serve the folder with any static server.
 
-## Arquivos
+## Files
 
-- `index.html`: estrutura da interface
-- `styles.css`: visual responsivo em dark mode marrom
-- `app.js`: lÃ³gica do chat, traduÃ§Ã£o e botÃ£o de copiar
+- `index.html`: interface structure
+- `styles.css`: responsive dark brown visual design
+- `app.js`: chat logic, translation, and copy button
 
-## Deploy na Vercel
+## Deploy on Vercel
 
-Na Vercel, importe este repositÃ³rio pelo GitHub. Como Ã© um site estÃ¡tico puro, nÃ£o Ã© necessÃ¡rio configurar comando de build.
+On Vercel, import this repository from GitHub. Since this is a plain static site, no build command is required.
 
-ConfiguraÃ§Ãµes esperadas:
+Expected settings:
 
 - Framework Preset: `Other`
-- Build Command: vazio
-- Output Directory: vazio ou `./`
+- Build Command: empty
+- Output Directory: empty or `./`
 
-## LicenÃ§a
+## License
 
 MIT
