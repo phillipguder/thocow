@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thocow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rye&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar" aria-label="Thocow">
+        <a class="brand-link" href="index.html" aria-label="Thocow inicio">
+          <span class="brand-mark" aria-hidden="true">🐮</span>
+          <span>Thocow</span>
+        </a>
+        <span class="status">online no curral</span>
+      </header>
+
+      <section class="hero" aria-label="Inicio">
+        <p class="eyebrow">Muu v1</p>
+        <h1>Mu. O que vamos traduzir hoje?</h1>
+      </section>
+
+      <section class="conversation" aria-label="Chat Thocow">
+        <div class="messages" id="messages" aria-live="polite"></div>
+
+        <form class="composer" id="translator-form">
+          <button
+            class="tool-button"
+            type="button"
+            aria-label="Novo contexto"
+            title="Novo contexto"
+          >
+            +
+          </button>
+          <label class="sr-only" for="prompt">Mensagem para traduzir</label>
+          <textarea
+            id="prompt"
+            name="prompt"
+            rows="1"
+            placeholder="Digite uma mensagem para traduzir..."
+            autocomplete="off"
+            required
+          ></textarea>
+          <button type="submit" aria-label="Traduzir para lingua do gado">
+            <span aria-hidden="true">↑</span>
+          </button>
+        </form>
+
+        <div class="prompt-actions" aria-label="Sugestoes">
+          <button type="button" data-prompt="Oi, tudo bem?">
+            <span aria-hidden="true">◇</span>
+            Saudacao
+          </button>
+          <button type="button" data-prompt="Escreva isso de um jeito elegante">
+            <span aria-hidden="true">✎</span>
+            Refinar frase
+          </button>
+          <button type="button" data-prompt="Bom dia, vamos trabalhar?">
+            <span aria-hidden="true">◎</span>
+            Testar Thocow
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,385 @@
+:root {
+  color-scheme: dark;
+  --bg: #130c08;
+  --panel: #241811;
+  --panel-strong: #322116;
+  --bubble: #1b110c;
+  --ink: #fff3e2;
+  --muted: #b9a38d;
+  --line: rgba(255, 230, 199, 0.14);
+  --hide: #b77a45;
+  --hide-dark: #6a3f25;
+  --sage: #a7b18b;
+  --send: #b8733e;
+  --send-hover: #c9854e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(109, 66, 36, 0.2), transparent 34%),
+    linear-gradient(rgba(19, 12, 8, 0.94), rgba(12, 7, 5, 0.98)),
+    repeating-linear-gradient(
+      90deg,
+      rgba(198, 132, 73, 0.09) 0,
+      rgba(198, 132, 73, 0.09) 1px,
+      transparent 1px,
+      transparent 72px
+    ),
+    var(--bg);
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(100%, 1180px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 18px 22px 34px;
+  display: grid;
+  grid-template-rows: auto minmax(120px, 1fr) auto;
+}
+
+.topbar {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.brand-link {
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 750;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 230, 199, 0.42);
+  border-radius: 8px;
+  background: #fff8ec;
+  color: #fff8ec;
+  display: grid;
+  place-items: center;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji",
+    sans-serif;
+  font-size: 1.3rem;
+  box-shadow:
+    0 6px 16px rgba(7, 4, 3, 0.22),
+    inset 0 0 0 1px rgba(255, 248, 236, 0.24);
+}
+
+.status,
+.eyebrow {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.status {
+  white-space: nowrap;
+}
+
+.hero {
+  align-self: end;
+  justify-self: center;
+  width: min(760px, 100%);
+  margin-bottom: 64px;
+  text-align: center;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: var(--sage);
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.8vw, 2.9rem);
+  line-height: 1.12;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.conversation {
+  align-self: start;
+  justify-self: center;
+  width: min(960px, 100%);
+}
+
+.messages {
+  max-height: 48vh;
+  margin: 0 auto 22px;
+  padding: 0 6px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.message {
+  display: grid;
+  grid-template-columns: 34px minmax(0, max-content) max-content;
+  align-items: center;
+  gap: 10px;
+}
+
+.message.user {
+  grid-template-columns: minmax(0, auto);
+  justify-content: end;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 230, 199, 0.42);
+  border-radius: 8px;
+  background: #fff8ec;
+  display: grid;
+  place-items: center;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji",
+    sans-serif;
+  font-size: 1.2rem;
+}
+
+.bubble {
+  max-width: min(650px, 74vw);
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bubble);
+  color: var(--ink);
+}
+
+.message.user .bubble {
+  background: var(--panel-strong);
+}
+
+.bubble p {
+  margin: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.composer {
+  width: min(960px, 100%);
+  min-height: 70px;
+  margin: 0 auto;
+  padding: 10px;
+  border: 1px solid rgba(255, 248, 236, 0.1);
+  border-radius: 30px;
+  background: var(--panel);
+  display: grid;
+  grid-template-columns: 42px 1fr 46px;
+  gap: 8px;
+  align-items: center;
+  box-shadow:
+    0 18px 50px rgba(7, 4, 3, 0.42),
+    inset 0 1px 0 rgba(255, 238, 210, 0.05);
+}
+
+textarea {
+  width: 100%;
+  max-height: 180px;
+  min-height: 38px;
+  resize: none;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 9px 4px;
+  outline: none;
+  line-height: 1.45;
+}
+
+textarea::placeholder {
+  color: #c4ad96;
+}
+
+.tool-button,
+.composer button[type="submit"] {
+  width: 42px;
+  height: 42px;
+  min-height: 42px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 1.45rem;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease;
+}
+
+.tool-button {
+  background: transparent;
+  color: #f7e6d0;
+}
+
+.tool-button:hover {
+  background: rgba(255, 226, 190, 0.08);
+}
+
+.composer button[type="submit"] {
+  background: var(--send);
+  color: white;
+  font-weight: 800;
+}
+
+.composer button[type="submit"]:hover {
+  background: var(--send-hover);
+  transform: translateY(-1px);
+}
+
+.prompt-actions {
+  width: min(650px, 100%);
+  margin: 30px auto 0;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.prompt-actions button,
+.copy-button {
+  min-height: 42px;
+  border: 1px solid rgba(255, 248, 236, 0.12);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.prompt-actions button:hover,
+.copy-button:hover {
+  border-color: rgba(255, 230, 199, 0.3);
+  background: rgba(255, 226, 190, 0.06);
+  transform: translateY(-1px);
+}
+
+.copy-button {
+  width: auto;
+  min-width: 72px;
+  min-height: 30px;
+  padding: 0 10px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.copy-helper {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+}
+
+.has-messages .app-shell {
+  grid-template-rows: auto 1fr;
+}
+
+.has-messages .hero,
+.has-messages .prompt-actions {
+  display: none;
+}
+
+.has-messages .conversation {
+  align-self: end;
+  padding-bottom: 2vh;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    padding: 14px 12px 20px;
+  }
+
+  .topbar {
+    min-height: 42px;
+  }
+
+  .status {
+    display: none;
+  }
+
+  .hero {
+    margin-bottom: 34px;
+  }
+
+  .composer {
+    min-height: 64px;
+    grid-template-columns: 38px 1fr 42px;
+    border-radius: 24px;
+  }
+
+  .tool-button,
+  .composer button[type="submit"] {
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+  }
+
+  .messages {
+    max-height: 58vh;
+  }
+
+  .message {
+    grid-template-columns: 30px minmax(0, 1fr);
+  }
+
+  .message.bot .copy-button {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .bubble {
+    max-width: 100%;
+  }
+
+  .prompt-actions {
+    margin-top: 22px;
+  }
+}
